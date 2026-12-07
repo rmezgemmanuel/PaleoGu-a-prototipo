@@ -26,8 +26,6 @@ USER_AGENT = (
 CLASS_QUERIES = {
     "ammonites": "ammonite fossil",
     "trilobites": "trilobite fossil",
-    "fossil_fish": "fossil fish",
-    "fossil_leaves": "fossil leaf",
     "fossil_gastropods": "fossil gastropod",
 }
 

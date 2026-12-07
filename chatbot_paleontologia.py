@@ -342,8 +342,6 @@ def generar_respuesta(
         nombre_clase = {
             "ammonites": "amonite",
             "trilobites": "trilobite",
-            "fossil_fish": "pez fósil",
-            "fossil_leaves": "hoja fósil",
             "fossil_gastropods": "gasterópodo fósil",
         }.get(clase, clase.replace("_", " "))
         respuesta = (

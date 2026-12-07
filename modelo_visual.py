@@ -225,9 +225,11 @@ def entrenar_y_evaluar(
             labels=list(range(len(base.classes))),
         ).tolist(),
         "history": historial,
-        "dataset_source": (
-            "Wikimedia Commons; per-image license and attribution "
-            "are recorded in data/fossils/attribution.json."
+        "dataset_source": str(data_dir.resolve()),
+        "attribution_manifest": (
+            str((data_dir / "attribution.json").resolve())
+            if (data_dir / "attribution.json").is_file()
+            else None
         ),
     }
 

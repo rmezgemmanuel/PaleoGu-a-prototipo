@@ -33,9 +33,9 @@ matriz de confusión.
 
 ## Dataset visual
 
-El preparador consulta Wikimedia Commons para crear cinco clases: ammonites,
-trilobites, peces fósiles, hojas fósiles y gasterópodos fósiles. Solo descarga
-imágenes cuya metadata indique dominio público/CC0, CC BY o CC BY-SA. Guarda
+El preparador consulta Wikimedia Commons para crear tres clases: ammonites,
+trilobites y gasterópodos fósiles. Solo descarga imágenes cuya
+metadata indique dominio público/CC0, CC BY o CC BY-SA. Guarda
 la atribución, licencia y página de origen de cada imagen en
 `data/fossils/attribution.json`.
 

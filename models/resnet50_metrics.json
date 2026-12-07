@@ -1,0 +1,78 @@
+{
+  "architecture": "ResNet50",
+  "pretrained_weights": "ResNet50_Weights.DEFAULT",
+  "classes": [
+    "ammonites",
+    "fossil_gastropods",
+    "trilobites"
+  ],
+  "class_counts": {
+    "ammonites": 22,
+    "fossil_gastropods": 20,
+    "trilobites": 21
+  },
+  "split_counts": {
+    "train": 44,
+    "validation": 9,
+    "test": 10
+  },
+  "epochs": 5,
+  "batch_size": 8,
+  "device": "cpu",
+  "test_loss": 0.7374689817428589,
+  "accuracy": 0.9,
+  "precision_macro": 0.9166666666666666,
+  "recall_macro": 0.8888888888888888,
+  "f1_macro": 0.8857142857142857,
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      3
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.120417053049261,
+      "validation_loss": 1.0157857338587444,
+      "validation_accuracy": 0.4444444444444444
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.929425532167608,
+      "validation_loss": 0.9629821379979452,
+      "validation_accuracy": 0.4444444444444444
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7687599550593983,
+      "validation_loss": 0.9192454020182291,
+      "validation_accuracy": 0.6666666666666666
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6636876192959872,
+      "validation_loss": 0.8598976731300354,
+      "validation_accuracy": 0.6666666666666666
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5404015725309198,
+      "validation_loss": 0.825334734386868,
+      "validation_accuracy": 0.6666666666666666
+    }
+  ],
+  "dataset_source": "C:\\Users\\erami\\Documents\\Emmanuel\\Maestría IA\\2do bimestre\\Prototipo chatbot\\Prototipo propio\\data\\fossils",
+  "attribution_manifest": null
+}
