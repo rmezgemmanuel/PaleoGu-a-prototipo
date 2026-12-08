@@ -8,71 +8,70 @@
   ],
   "class_counts": {
     "ammonites": 22,
-    "fossil_gastropods": 20,
-    "trilobites": 21
+    "fossil_gastropods": 24,
+    "trilobites": 23
   },
   "split_counts": {
-    "train": 44,
-    "validation": 9,
-    "test": 10
+    "train": 48,
+    "validation": 10,
+    "test": 11
   },
   "epochs": 5,
   "batch_size": 8,
   "device": "cpu",
-  "test_loss": 0.7374689817428589,
-  "accuracy": 0.9,
-  "precision_macro": 0.9166666666666666,
-  "recall_macro": 0.8888888888888888,
-  "f1_macro": 0.8857142857142857,
+  "test_loss": 0.7478915073654868,
+  "accuracy": 0.7272727272727273,
+  "precision_macro": 0.7000000000000001,
+  "recall_macro": 0.6944444444444443,
+  "f1_macro": 0.6888888888888888,
   "confusion_matrix": [
     [
-      4,
-      0,
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
       0
     ],
     [
       0,
-      2,
-      1
-    ],
-    [
       0,
-      0,
-      3
+      4
     ]
   ],
   "history": [
     {
       "epoch": 1,
-      "train_loss": 1.120417053049261,
-      "validation_loss": 1.0157857338587444,
-      "validation_accuracy": 0.4444444444444444
+      "train_loss": 1.0551227629184723,
+      "validation_loss": 0.9026395797729492,
+      "validation_accuracy": 0.7
     },
     {
       "epoch": 2,
-      "train_loss": 0.929425532167608,
-      "validation_loss": 0.9629821379979452,
-      "validation_accuracy": 0.4444444444444444
+      "train_loss": 0.8851360181967417,
+      "validation_loss": 0.801458477973938,
+      "validation_accuracy": 0.7
     },
     {
       "epoch": 3,
-      "train_loss": 0.7687599550593983,
-      "validation_loss": 0.9192454020182291,
-      "validation_accuracy": 0.6666666666666666
+      "train_loss": 0.7747793594996134,
+      "validation_loss": 0.7274985432624816,
+      "validation_accuracy": 0.7
     },
     {
       "epoch": 4,
-      "train_loss": 0.6636876192959872,
-      "validation_loss": 0.8598976731300354,
-      "validation_accuracy": 0.6666666666666666
+      "train_loss": 0.612986554702123,
+      "validation_loss": 0.6506498456001282,
+      "validation_accuracy": 0.9
     },
     {
       "epoch": 5,
-      "train_loss": 0.5404015725309198,
-      "validation_loss": 0.825334734386868,
-      "validation_accuracy": 0.6666666666666666
+      "train_loss": 0.5531974484523138,
+      "validation_loss": 0.5635812044143677,
+      "validation_accuracy": 0.9
     }
   ],
-  "dataset_source": "C:\\Users\\erami\\Documents\\Emmanuel\\Maestría IA\\2do bimestre\\Prototipo chatbot\\Prototipo propio\\data\\fossils",
-  "attribution_manifest": null
+  "dataset_source": "C:\\Users\\erami\\Documents\\Emmanuel\\Maestría IA\\2do bimestre\\Prototipo chatbot\\Prototipo propio\\data\\fossils"
 }

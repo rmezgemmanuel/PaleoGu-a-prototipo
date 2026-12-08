@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -226,11 +227,6 @@ def entrenar_y_evaluar(
         ).tolist(),
         "history": historial,
         "dataset_source": str(data_dir.resolve()),
-        "attribution_manifest": (
-            str((data_dir / "attribution.json").resolve())
-            if (data_dir / "attribution.json").is_file()
-            else None
-        ),
     }
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -271,6 +267,29 @@ def evaluar_loader(
     )
 
 
+@lru_cache(maxsize=2)
+def cargar_modelo_inferencia(
+    model_path: str,
+    metrics_path: str,
+    device_name: str,
+    model_mtime_ns: int,
+    metrics_mtime_ns: int,
+) -> Tuple[torch.nn.Module, List[str], transforms.Compose]:
+    metadata = json.loads(Path(metrics_path).read_text(encoding="utf-8"))
+    classes = metadata["classes"]
+    device = torch.device(device_name)
+    modelo = crear_modelo(len(classes), pretrained=False).to(device)
+    state_dict = torch.load(
+        model_path,
+        map_location=device,
+        weights_only=True,
+    )
+    modelo.load_state_dict(state_dict)
+    modelo.eval()
+    _, eval_transform = crear_transformaciones()
+    return modelo, classes, eval_transform
+
+
 def predecir_imagen(image_path: str | Path) -> Tuple[str, float]:
     image_path = Path(image_path)
     if not image_path.is_file():
@@ -281,19 +300,15 @@ def predecir_imagen(image_path: str | Path) -> Tuple[str, float]:
             "Ejecuta primero: python modelo_visual.py"
         )
 
-    metadata = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-    classes = metadata["classes"]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    modelo = crear_modelo(len(classes), pretrained=False).to(device)
-    state_dict = torch.load(
-        MODEL_PATH,
-        map_location=device,
-        weights_only=True,
+    modelo, classes, eval_transform = cargar_modelo_inferencia(
+        str(MODEL_PATH),
+        str(METRICS_PATH),
+        str(device),
+        MODEL_PATH.stat().st_mtime_ns,
+        METRICS_PATH.stat().st_mtime_ns,
     )
-    modelo.load_state_dict(state_dict)
-    modelo.eval()
 
-    _, eval_transform = crear_transformaciones()
     with Image.open(image_path) as source:
         image = eval_transform(source.convert("RGB")).unsqueeze(0).to(device)
     with torch.inference_mode():
